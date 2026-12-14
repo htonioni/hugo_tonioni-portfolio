@@ -11,7 +11,7 @@ export const Heading: React.FC<HeadingProps> = ({
   as: Component = "h1", 
   className = "" 
 }) => {
-  const baseClasses = "font-bold text-gray-900 dark:text-white";
+  const baseClasses = "font-bold tracking-tight text-zinc-900 dark:text-zinc-100";
   const finalClasses = `${baseClasses} ${className}`;
 
   return (

@@ -12,9 +12,15 @@ module.exports = {
   			'desktop': '1920px', // Custom breakpoint for large desktops
   		},
   		fontFamily: {
-  			montserrat: [
-  				'var(--font-montserrat)',
+  			sans: [
+  				'var(--font-sans)',
+  				'system-ui',
   				'sans-serif'
+  			],
+  			mono: [
+  				'var(--font-mono)',
+  				'ui-monospace',
+  				'monospace'
   			]
   		},
   		borderRadius: {
@@ -66,5 +72,6 @@ module.exports = {
   		}
   	}
   },
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
   plugins: [require("tailwindcss-animate")],
 };

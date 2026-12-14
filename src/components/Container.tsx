@@ -12,7 +12,7 @@ export const Container: React.FC<ContainerProps> = ({
   children, 
   className = "",
   size = "lg",
-  padding = "md",
+  padding = "none",
   as: Component = "div"
 }) => {
   const sizeClasses = {
