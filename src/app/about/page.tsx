@@ -1,257 +1,420 @@
+import type { Metadata } from "next";
 import { Container, Heading, Paragraph, Highlight } from "@/components";
-import { FaDownload } from "react-icons/fa";
+import {
+  FiDownload,
+  FiBriefcase,
+  FiGlobe,
+  FiCode,
+  FiServer,
+  FiCloud,
+  FiLayers,
+  FiTool,
+  FiMessageSquare,
+} from "react-icons/fi";
+import {
+  SiJavascript,
+  SiTypescript,
+  SiReact,
+  SiNextdotjs,
+  SiTailwindcss,
+  SiHtml5,
+  SiCss3,
+  SiNodedotjs,
+  SiNestjs,
+  SiPython,
+  SiPostgresql,
+  SiSupabase,
+  SiGooglecloud,
+  SiVercel,
+  SiSalesforce,
+  SiGit,
+  SiGithub,
+  SiBitbucket,
+  SiJira,
+  SiConfluence,
+  SiZendesk,
+} from "react-icons/si";
+import type { IconType } from "react-icons";
 
-const About = () => {
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Background, professional experience, and technical toolkit of Hugo Tonioni — Full-Stack Software Engineer.",
+};
+
+type SkillItem = { name: string; icon?: IconType };
+
+const skillGroups: {
+  title: string;
+  subtitle: string;
+  icon: IconType;
+  items: SkillItem[];
+}[] = [
+  {
+    title: "Frontend Engineering",
+    subtitle: "Interfaces & client architecture",
+    icon: FiCode,
+    items: [
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "React", icon: SiReact },
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "JavaScript", icon: SiJavascript },
+      { name: "Tailwind CSS", icon: SiTailwindcss },
+      { name: "HTML5", icon: SiHtml5 },
+      { name: "CSS3", icon: SiCss3 },
+      { name: "Responsive Design" },
+    ],
+  },
+  {
+    title: "Backend & Databases",
+    subtitle: "APIs, services & data modeling",
+    icon: FiServer,
+    items: [
+      { name: "Node.js", icon: SiNodedotjs },
+      { name: "NestJS", icon: SiNestjs },
+      { name: "Python", icon: SiPython },
+      { name: "PostgreSQL", icon: SiPostgresql },
+      { name: "Supabase", icon: SiSupabase },
+      { name: "REST APIs" },
+      { name: "Database Design" },
+      { name: "Server Architecture" },
+    ],
+  },
+  {
+    title: "Cloud & AI Engineering",
+    subtitle: "Deployment & LLM workflows",
+    icon: FiCloud,
+    items: [
+      { name: "Google Cloud", icon: SiGooglecloud },
+      { name: "Vercel", icon: SiVercel },
+      { name: "LLM APIs" },
+      { name: "Prompt Engineering" },
+      { name: "MCP Integrations" },
+      { name: "AI Workflows" },
+      { name: "CI/CD Pipelines" },
+    ],
+  },
+  {
+    title: "Salesforce Platform",
+    subtitle: "Enterprise CRM & custom clouds",
+    icon: FiLayers,
+    items: [
+      { name: "Lightning Web Components", icon: SiSalesforce },
+      { name: "Apex" },
+      { name: "Experience Cloud" },
+      { name: "SLDS" },
+      { name: "Visualforce" },
+      { name: "CRM Analytics" },
+      { name: "Automation Flows" },
+    ],
+  },
+  {
+    title: "DevOps & Tooling",
+    subtitle: "Collaboration & delivery",
+    icon: FiTool,
+    items: [
+      { name: "Git", icon: SiGit },
+      { name: "GitHub", icon: SiGithub },
+      { name: "Bitbucket", icon: SiBitbucket },
+      { name: "Jira", icon: SiJira },
+      { name: "Confluence", icon: SiConfluence },
+      { name: "Azure DevOps" },
+      { name: "DBeaver" },
+      { name: "Zendesk", icon: SiZendesk },
+    ],
+  },
+  {
+    title: "Languages",
+    subtitle: "Spoken & written communication",
+    icon: FiMessageSquare,
+    items: [
+      { name: "Portuguese — Native" },
+      { name: "English — Fluent" },
+      { name: "Spanish — Basic" },
+    ],
+  },
+];
+
+const experience = [
+  {
+    role: "Software Engineer",
+    company: "Automate Army",
+    period: "Nov 2025 — Present",
+    current: true,
+    summary:
+      "Architecting and shipping custom full-stack SaaS applications and AI-powered business workflows.",
+    bullets: [
+      "Build scalable full-stack web systems with TypeScript, Next.js, React, Node.js, and Supabase (PostgreSQL).",
+      "Implement reliable production AI workflows using LLM APIs, MCP integrations, and structured prompt engineering.",
+      "Own end-to-end delivery across Google Cloud Platform and Vercel, collaborating directly with clients on architecture.",
+    ],
+    stack: ["TypeScript", "Next.js", "Node.js", "Supabase", "GCP", "LLM APIs"],
+  },
+  {
+    role: "Software Developer",
+    company: "Embraer",
+    period: "Jan 2024 — Nov 2025",
+    current: false,
+    summary:
+      "Delivered enterprise web applications, Salesforce Experience Cloud solutions, and internal process automation.",
+    bullets: [
+      "Built a gamified event lead-capture application on Salesforce Experience Cloud that captured 200+ qualified leads at launch.",
+      "Created automated sales quoting workflows that generated standardized PDF quotes and distributed them automatically.",
+      "Developed full-stack features and RESTful integrations with JavaScript, TypeScript, React, NestJS, LWC, and Apex.",
+    ],
+    stack: ["TypeScript", "React", "NestJS", "Salesforce LWC", "Apex", "Azure DevOps"],
+  },
+];
+
+export default function About() {
   return (
-    <>
-      <Container className="py-8">
-        <div className="max-w-4xl">
-        <Heading className="text-4xl md:text-5xl font-bold mb-6">
-          About <Highlight variant="primary">Hugo Tonioni</Highlight>
-        </Heading>
-        
-        <Heading as="h2" className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-8">
-          Full-Stack Software Engineer
-        </Heading>
-
-        <div className="space-y-6 text-lg leading-relaxed">
-          <Paragraph>
-            I'm a <Highlight variant="secondary">Full-Stack Software Engineer</Highlight> specializing in
-            TypeScript-based web applications and scalable SaaS solutions. Currently working as
-            a <Highlight>Software Engineer at Automate Army</Highlight>, building custom full-stack systems
-            with Next.js, React, Node.js, and modern cloud architecture with AI integrations.
-          </Paragraph>
-
-          <Paragraph>
-            My expertise spans from modern web applications to enterprise Salesforce solutions. At Automate Army,
-            I architect scalable SaaS applications using cutting-edge technologies like Next.js, TypeScript, Supabase
-            (PostgreSQL), Google Cloud Platform, and Vercel. I implement <Highlight variant="accent">AI-driven workflows</Highlight> using
-            LLM APIs and prompt engineering to create reliable production-ready automation.
-          </Paragraph>
-
-          <Paragraph>
-            Previously at <Highlight>Embraer</Highlight>, I delivered enterprise automation solutions and web applications that streamlined business
-            processes and captured hundreds of leads. I developed full-stack features using <Highlight variant="accent">JavaScript, TypeScript, React, and Node.js</Highlight>,
-            built RESTful APIs, created automation workflows, and worked extensively with databases and enterprise platforms to solve complex business challenges.
-          </Paragraph>
-
-          <div className="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg border-l-4 border-blue-500">
-            <Paragraph className="text-blue-800 dark:text-blue-200 font-medium">
-              💡 "My goal is to bridge the gap between creative design and robust functionality, 
-              creating digital experiences that make a real impact."
-            </Paragraph>
+    <Container className="py-2 lg:py-4">
+      <div className="max-w-5xl mx-auto space-y-14">
+        {/* Page Header */}
+        <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-8 border-b border-zinc-200/80 dark:border-zinc-800">
+          <div className="space-y-2">
+            <p className="font-mono text-xs uppercase tracking-wider text-blue-600 dark:text-blue-400">
+              About Me
+            </p>
+            <Heading className="text-3xl sm:text-4xl md:text-5xl font-bold">
+              Hugo Tonioni
+            </Heading>
+            <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400">
+              Full-Stack Software Engineer · TypeScript, Cloud &amp; AI
+            </p>
           </div>
-        </div>
 
-        {/* International Experience */}
-        <div className="mt-12">
-          <Heading as="h3" className="text-2xl font-semibold mb-6">
-            International Experience & Education
-          </Heading>
-          <div className="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg space-y-4">
+          <a
+            href="/resume/HugoTonioni-resume.pdf"
+            download="Hugo_Tonioni_Resume.pdf"
+            className="inline-flex items-center gap-2 self-start sm:self-auto px-4 py-2.5 bg-zinc-900 hover:bg-blue-600 dark:bg-zinc-100 dark:hover:bg-blue-500 text-white dark:text-zinc-900 dark:hover:text-white text-sm font-medium rounded-lg transition-colors shadow-sm"
+          >
+            <FiDownload size={15} />
+            <span>Download CV</span>
+          </a>
+        </header>
+
+        {/* Bio Section */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-4">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-zinc-900 dark:text-zinc-100">
+              Overview
+            </h2>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
+              How I build &amp; where I focus
+            </p>
+          </div>
+          <div className="lg:col-span-8 space-y-4 text-base leading-relaxed">
             <Paragraph>
-              <strong>🇺🇸 Cultural Exchange Program</strong> - Completed a one-year program in Sarasota, Florida (2018-2019), 
-              focusing on language improvement and cultural immersion. During this time, I volunteered on automation projects 
-              and managed inventory systems using Excel and Zendesk.
-            </Paragraph>
-            <Paragraph className="mb-4">
-              <strong>🎓 Bachelor of Information Technology</strong> - Estácio de Sá (Expected graduation: 12/2027) 
-              with focus on modern software development practices, algorithms, and system design.
+              I&apos;m a{" "}
+              <Highlight variant="secondary">
+                Full-Stack Software Engineer
+              </Highlight>{" "}
+              specializing in TypeScript web applications and scalable SaaS
+              products. At <Highlight variant="primary">Automate Army</Highlight>, I
+              design and build custom full-stack platforms combining Next.js,
+              React, Node.js, and Supabase with cloud infrastructure on GCP and
+              Vercel.
             </Paragraph>
             <Paragraph>
-              My academic journey complements my practical experience, providing a solid foundation 
-              in computer science fundamentals while I build real-world applications.
+              Much of my current work sits at the intersection of product
+              engineering and{" "}
+              <Highlight variant="secondary">practical AI integration</Highlight>{" "}
+              — wiring LLM APIs, Model Context Protocol (MCP) tools, and
+              deterministic backends into workflows teams rely on every day.
+            </Paragraph>
+            <Paragraph>
+              Before that, I spent nearly two years at{" "}
+              <Highlight variant="secondary">Embraer</Highlight>, where I built
+              enterprise web tools, REST APIs, and Salesforce Experience Cloud
+              applications that streamlined sales operations and captured
+              hundreds of event leads.
             </Paragraph>
           </div>
-        </div>
+        </section>
 
-        {/* Full-Stack Tech Stack */}
-        <div className="mt-12">
-          <Heading as="h3" className="text-2xl font-semibold mb-6">
-            Tech Stack & Skills
-          </Heading>
-          
-          <div className="space-y-6">
-            <div>
-              <h4 className="font-semibold text-green-600 dark:text-green-400 mb-3 text-lg">Frontend Development</h4>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                {[
-                  "JavaScript", "React", "TypeScript", "HTML5",
-                  "CSS3", "Next.js", "Tailwind CSS", "Responsive Design"
-                ].map((tech) => (
-                  <div key={tech} className="bg-green-50 dark:bg-green-900/20 p-3 rounded-lg text-center border border-green-200 dark:border-green-800">
-                    <span className="font-medium text-green-800 dark:text-green-200">{tech}</span>
+        {/* Experience Timeline */}
+        <section className="pt-10 border-t border-zinc-200/80 dark:border-zinc-800 space-y-6">
+          <div className="flex items-center gap-2.5">
+            <FiBriefcase className="text-blue-600 dark:text-blue-400" size={18} />
+            <Heading as="h2" className="text-2xl font-bold">
+              Experience
+            </Heading>
+          </div>
+
+          <div className="space-y-5">
+            {experience.map((job) => (
+              <div
+                key={job.company}
+                className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-800/30 p-6 transition-colors"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                  <div>
+                    <div className="flex items-center gap-2.5">
+                      <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+                        {job.role}
+                      </h3>
+                      <span className="text-zinc-400">·</span>
+                      <span className="text-base font-medium text-blue-600 dark:text-blue-400">
+                        {job.company}
+                      </span>
+                    </div>
                   </div>
-                ))}
+                  <span
+                    className={`inline-flex items-center gap-1.5 self-start sm:self-auto font-mono text-xs px-2.5 py-1 rounded-md border ${
+                      job.current
+                        ? "bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border-blue-200/80 dark:border-blue-800/70"
+                        : "bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-700"
+                    }`}
+                  >
+                    {job.current && (
+                      <span className="h-1.5 w-1.5 rounded-full bg-blue-600 dark:bg-blue-400" />
+                    )}
+                    {job.period}
+                  </span>
+                </div>
+
+                <p className="text-sm text-zinc-600 dark:text-zinc-300 mb-4">
+                  {job.summary}
+                </p>
+
+                <ul className="space-y-2 text-sm text-zinc-600 dark:text-zinc-400 mb-5">
+                  {job.bullets.map((bullet) => (
+                    <li key={bullet} className="flex items-start gap-2.5">
+                      <span className="mt-2 h-1.5 w-1.5 rounded-full bg-blue-600 dark:bg-blue-400 flex-shrink-0" />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="flex flex-wrap gap-1.5">
+                  {job.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="font-mono text-[11px] px-2.5 py-1 rounded-md bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-700/80 text-zinc-700 dark:text-zinc-300"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
-            
-            <div>
-              <h4 className="font-semibold text-blue-600 dark:text-blue-400 mb-3 text-lg">Backend & Databases</h4>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                {[
-                  "Node.js", "Nest.js", "Python", "PostgreSQL",
-                  "REST APIs", "Supabase", "Database Design", "Server Architecture"
-                ].map((tech) => (
-                  <div key={tech} className="bg-blue-50 dark:bg-blue-900/20 p-3 rounded-lg text-center border border-blue-200 dark:border-blue-800">
-                    <span className="font-medium text-blue-800 dark:text-blue-200">{tech}</span>
+            ))}
+          </div>
+        </section>
+
+        {/* Tech Stack & Skills — Bento Grid */}
+        <section className="pt-10 border-t border-zinc-200/80 dark:border-zinc-800 space-y-6">
+          <div>
+            <Heading as="h2" className="text-2xl font-bold">
+              Tech Stack &amp; Skills
+            </Heading>
+            <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
+              Technologies and platforms I work with across the stack
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {skillGroups.map((group) => {
+              const GroupIcon = group.icon;
+              return (
+                <div
+                  key={group.title}
+                  className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-5 flex flex-col justify-between hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors"
+                >
+                  <div>
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="h-9 w-9 rounded-lg bg-blue-50 dark:bg-blue-950/50 border border-blue-100 dark:border-blue-900/60 flex items-center justify-center text-blue-600 dark:text-blue-400 flex-shrink-0">
+                        <GroupIcon size={17} />
+                      </div>
+                      <div>
+                        <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                          {group.title}
+                        </h3>
+                        <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                          {group.subtitle}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap gap-2">
+                      {group.items.map(({ name, icon: SkillIcon }) => (
+                        <span
+                          key={name}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-zinc-50 dark:bg-zinc-800/80 border border-zinc-200/80 dark:border-zinc-700/70 text-xs font-medium text-zinc-800 dark:text-zinc-200 hover:border-blue-400/60 dark:hover:border-blue-500/50 transition-colors"
+                        >
+                          {SkillIcon && (
+                            <SkillIcon
+                              size={13}
+                              className="text-zinc-500 dark:text-zinc-400 flex-shrink-0"
+                            />
+                          )}
+                          <span>{name}</span>
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                ))}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Education & International Background */}
+        <section className="pt-10 border-t border-zinc-200/80 dark:border-zinc-800 space-y-6">
+          <div className="flex items-center gap-2.5">
+            <FiGlobe className="text-blue-600 dark:text-blue-400" size={18} />
+            <Heading as="h2" className="text-2xl font-bold">
+              Education &amp; International Background
+            </Heading>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-800/30 p-5">
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                  Degree
+                </span>
+                <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                  Expected Dec 2027
+                </span>
               </div>
+              <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                B.Sc. in Information Technology
+              </h3>
+              <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-3">
+                Estácio de Sá
+              </p>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Focused on software engineering practices, algorithms, data
+                structures, and distributed system design alongside full-time
+                engineering work.
+              </p>
             </div>
 
-            <div>
-              <h4 className="font-semibold text-cyan-600 dark:text-cyan-400 mb-3 text-lg">Cloud & AI</h4>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                {[
-                  "Google Cloud Platform", "Vercel", "CI/CD", "AI Integration",
-                  "LLM APIs", "Prompt Engineering", "MCP Integrations", "Automation"
-                ].map((tech) => (
-                  <div key={tech} className="bg-cyan-50 dark:bg-cyan-900/20 p-3 rounded-lg text-center border border-cyan-200 dark:border-cyan-800">
-                    <span className="font-medium text-cyan-800 dark:text-cyan-200">{tech}</span>
-                  </div>
-                ))}
+            <div className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-800/30 p-5">
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                  International
+                </span>
+                <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                  2018 — 2019
+                </span>
               </div>
-            </div>
-
-            <div>
-              <h4 className="font-semibold text-orange-600 dark:text-orange-400 mb-3 text-lg">Salesforce Platform</h4>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                {[
-                  "LWC", "Apex", "Visualforce Pages", "SLDS",
-                  "Experience Cloud", "Salesforce Admin", "CRM Analytics", "Automation Flows"
-                ].map((tech) => (
-                  <div key={tech} className="bg-orange-50 dark:bg-orange-900/20 p-3 rounded-lg text-center border border-orange-200 dark:border-orange-800">
-                    <span className="font-medium text-orange-800 dark:text-orange-200">{tech}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <h4 className="font-semibold text-purple-600 dark:text-purple-400 mb-3 text-lg">DevOps & Tools</h4>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                {[
-                  "Git", "GitHub", "Bitbucket", "Jira", 
-                  "Confluence", "Azure DevOps", "DBeaver", "Zendesk"
-                ].map((tech) => (
-                  <div key={tech} className="bg-purple-50 dark:bg-purple-900/20 p-3 rounded-lg text-center border border-purple-200 dark:border-purple-800">
-                    <span className="font-medium text-purple-800 dark:text-purple-200">{tech}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <h4 className="font-semibold text-pink-600 dark:text-pink-400 mb-3 text-lg">Languages</h4>
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-                {[
-                  "Portuguese (Native)", "English (Fluent)", "Spanish (Basic)"
-                ].map((lang) => (
-                  <div key={lang} className="bg-pink-50 dark:bg-pink-900/20 p-3 rounded-lg text-center border border-pink-200 dark:border-pink-800">
-                    <span className="font-medium text-pink-800 dark:text-pink-200">{lang}</span>
-                  </div>
-                ))}
-              </div>
+              <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                Cultural Exchange Program
+              </h3>
+              <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-3">
+                Sarasota, Florida · United States
+              </p>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                One-year immersion program developing fluent English
+                communication, volunteering on automation initiatives, and
+                managing inventory operations with Excel and Zendesk.
+              </p>
             </div>
           </div>
-        </div>
-
-        {/* Professional Experience */}
-        <div className="mt-12">
-          <Heading as="h3" className="text-2xl font-semibold mb-6">
-            Professional Highlights
-          </Heading>
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-purple-50 dark:bg-purple-900/20 p-6 rounded-lg border border-purple-200 dark:border-purple-800">
-              <h4 className="font-semibold text-purple-800 dark:text-purple-200 mb-3">🚀 Automate Army (Nov 2025 - Present)</h4>
-              <Paragraph className="text-purple-700 dark:text-purple-300">
-                Software Engineer building scalable SaaS solutions with Next.js, React, Node.js, and AI integrations.
-                Focused on delivering custom full-stack systems with modern cloud architecture (GCP, Vercel, Supabase).
-              </Paragraph>
-            </div>
-            <div className="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg border border-blue-200 dark:border-blue-800">
-              <h4 className="font-semibold text-blue-800 dark:text-blue-200 mb-3">🏢 Embraer (Jan 2024 - Nov 2025)</h4>
-              <Paragraph className="text-blue-700 dark:text-blue-300">
-                Software Developer building enterprise web applications and automation solutions. Developed full-stack features with
-                JavaScript, TypeScript, React, and Node.js. Created automated workflows and APIs that captured 200+ leads.
-              </Paragraph>
-            </div>
-          </div>
-        </div>
-
-        {/* Current Learning Focus */}
-        <div className="mt-12">
-          <Heading as="h3" className="text-2xl font-semibold mb-6">
-            Current Learning Focus
-          </Heading>
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-gradient-to-br from-orange-50 to-red-50 dark:from-orange-900/20 dark:to-red-900/20 p-6 rounded-lg border border-orange-200 dark:border-orange-800">
-              <h4 className="font-semibold text-orange-800 dark:text-orange-200 mb-3">🎯 Backend Architecture</h4>
-              <ul className="space-y-2 text-orange-700 dark:text-orange-300">
-                <li>• Node.js patterns</li>
-                <li>• Microservices architecture</li>
-                <li>• Database design & optimization</li>
-                <li>• API security & authentication</li>
-                <li>• Cloud deployment strategies</li>
-              </ul>
-            </div>
-            
-            <div className="bg-gradient-to-br from-teal-50 to-green-50 dark:from-teal-900/20 dark:to-green-900/20 p-6 rounded-lg border border-teal-200 dark:border-teal-800">
-              <h4 className="font-semibold text-teal-800 dark:text-teal-200 mb-3">🚀 Modern Full-Stack Patterns</h4>
-              <ul className="space-y-2 text-teal-700 dark:text-teal-300">
-                <li>• Advanced React patterns & state management</li>
-                <li>• Full-stack testing strategies</li>
-                <li>• Performance optimization across the stack</li>
-                <li>• Modern deployment & CI/CD pipelines</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        {/* Personal Touch */}
-        <div className="mt-12 bg-gradient-to-r from-blue-50 via-purple-50 to-pink-50 dark:from-blue-900/20 dark:via-purple-900/20 dark:to-pink-900/20 p-8 rounded-lg">
-          <Heading as="h3" className="text-2xl font-semibold mb-4">
-            Why I Love Development
-          </Heading>
-          <Paragraph className="text-lg">
-            There's something magical about turning ideas into interactive experiences. Every line of code 
-            is a step toward solving real problems and making technology more accessible. I'm driven by 
-            the endless possibilities in web development and the constant evolution of the field.
-          </Paragraph>
-          <Paragraph className="text-lg mt-4">
-            When I'm not coding, I'm probably reading about new frameworks, watching tech talks, or 
-            planning my next project. The journey from frontend to full-stack is exciting, and I'm 
-            enjoying every step of it!
-          </Paragraph>
-        </div>
+        </section>
       </div>
     </Container>
-
-    {/* Floating Resume Download Button */}
-    <div className="fixed bottom-7 right-12 z-50">
-      <a
-        href="/resume/HugoTonioni-resume.pdf"
-        download="Hugo_Tonioni_Resume.pdf"
-        className="group relative overflow-hidden bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-6 py-4 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105 animate-float flex items-center gap-3 min-w-max"
-        title="Download Resume"
-      >
-        {/* Background Animation */}
-        <div className="absolute inset-0 bg-gradient-to-r from-purple-600 to-blue-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl"></div>
-        
-        {/* Icon and Text */}
-        <div className="relative z-10 flex items-center gap-3">
-          <FaDownload className="text-lg group-hover:animate-bounce" />
-          <span className="font-semibold text-sm hidden sm:block">Download CV</span>
-          <span className="font-semibold text-sm sm:hidden">CV</span>
-        </div>
-        
-        {/* Ripple Effect */}
-        <div className="absolute inset-0 rounded-2xl bg-white opacity-0 group-hover:opacity-10 group-hover:animate-ping"></div>
-      </a>
-    </div>
-  </>
   );
 }
-
-export default About;

@@ -1,120 +1,92 @@
 "use client";
 import React from "react";
 import Link from "next/link";
-import { FaLinkedin, FaGithub, FaInstagram } from "react-icons/fa";
+import { FaLinkedin, FaGithub, FaEnvelope } from "react-icons/fa";
 
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
-  
+
   const socialLinks = [
+    {
+      name: "Email",
+      href: "mailto:htonioni@outlook.com",
+      icon: FaEnvelope,
+    },
     {
       name: "LinkedIn",
       href: "https://linkedin.com/in/htonioni",
       icon: FaLinkedin,
-      color: "text-blue-500 hover:text-blue-600"
     },
     {
-      name: "GitHub", 
+      name: "GitHub",
       href: "https://github.com/htonioni",
       icon: FaGithub,
-      color: "text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200"
     },
-    {
-      name: "Instagram",
-      href: "https://instagram.com",
-      icon: FaInstagram,
-      color: "text-pink-500 hover:text-pink-600"
-    }
   ];
-  
+
   return (
-    <footer className="border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
-      <div className="max-w-4xl mx-auto px-4 md:px-6 lg:p-8">
-        {/* Main Footer Content */}
-        <div className="py-8 grid grid-cols-1 md:grid-cols-3 gap-8">
-          
-          {/* About Section */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+    <footer className="border-t border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/50">
+      <div className="max-w-5xl mx-auto px-5 py-8 md:px-10 lg:px-14">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div>
+            <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
               Hugo Tonioni
-            </h3>
-            <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-              Full-stack developer passionate about creating amazing digital experiences with modern technologies.
+            </p>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+              Full-Stack Software Engineer · São Paulo, Brazil
             </p>
           </div>
-          
-          {/* Quick Links */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-              Quick Links
-            </h3>
-            <nav className="flex flex-col space-y-2">
-              <Link 
+
+          <div className="flex flex-wrap items-center gap-6">
+            <nav className="flex items-center gap-5 text-xs font-medium text-zinc-600 dark:text-zinc-400">
+              <Link
                 href="/about"
-                className="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors duration-200"
+                className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
               >
                 About
               </Link>
-              <Link 
+              <Link
                 href="/projects"
-                className="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors duration-200"
+                className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
               >
                 Projects
               </Link>
-              <Link 
+              <Link
                 href="/contact"
-                className="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors duration-200"
+                className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
               >
                 Contact
               </Link>
             </nav>
-          </div>
-          
-          {/* Social Links */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-              Connect
-            </h3>
-            <div className="flex space-x-4">
+
+            <div className="h-4 w-px bg-zinc-200 dark:bg-zinc-800 hidden sm:block" />
+
+            <div className="flex items-center gap-3">
               {socialLinks.map((social) => (
-                <Link
+                <a
                   key={social.name}
                   href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${social.color} transition-colors duration-200 hover:scale-110 transform`}
+                  target={social.href.startsWith("http") ? "_blank" : undefined}
+                  rel={
+                    social.href.startsWith("http")
+                      ? "noopener noreferrer"
+                      : undefined
+                  }
+                  className="p-1.5 rounded-md text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors"
                   aria-label={social.name}
                 >
-                  <social.icon size={20} />
-                </Link>
+                  <social.icon size={16} />
+                </a>
               ))}
             </div>
           </div>
         </div>
-        
-        {/* Bottom Section */}
-        <div className="py-6 border-t border-gray-200 dark:border-gray-700">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            {/* Copyright */}
-            <div className="text-sm text-gray-600 dark:text-gray-400 text-center md:text-left">
-              <span className="font-medium">&copy; {currentYear}</span>
-              {" "}Hugo Tonioni. All rights reserved.
-            </div>
-            
-            {/* Built with */}
-            <div className="text-sm text-gray-500 dark:text-gray-500 text-center md:text-right">
-              Built with{" "}
-              <span className="text-red-500 dark:text-red-400">♥</span>
-              {" "}using{" "}
-              <span className="font-medium text-gray-700 dark:text-gray-300">
-                Next.js
-              </span>
-              {" "}and{" "}
-              <span className="font-medium text-gray-700 dark:text-gray-300">
-                Tailwind CSS
-              </span>
-            </div>
-          </div>
+
+        <div className="mt-6 pt-5 border-t border-zinc-200/60 dark:border-zinc-800/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-500">
+          <p>&copy; {currentYear} Hugo Tonioni. All rights reserved.</p>
+          <p className="font-mono text-[11px]">
+            Built with Next.js &amp; Tailwind CSS
+          </p>
         </div>
       </div>
     </footer>

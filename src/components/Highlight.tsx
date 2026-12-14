@@ -6,23 +6,17 @@ interface HighlightProps {
   variant?: "primary" | "secondary" | "accent";
 }
 
-export const Highlight: React.FC<HighlightProps> = ({ 
-  children, 
+export const Highlight: React.FC<HighlightProps> = ({
+  children,
   className = "",
-  variant = "primary" 
+  variant = "primary",
 }) => {
   const variants = {
-    primary: "bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent",
-    secondary: "bg-gradient-to-r from-green-500 to-teal-600 bg-clip-text text-transparent", 
-    accent: "bg-gradient-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent"
+    primary: "text-blue-600 dark:text-blue-400 font-semibold",
+    secondary: "text-zinc-900 dark:text-zinc-100 font-semibold",
+    accent:
+      "text-zinc-900 dark:text-zinc-100 font-medium underline decoration-blue-500/40 decoration-2 underline-offset-4",
   };
 
-  const baseClasses = "font-semibold";
-  const finalClasses = `${baseClasses} ${variants[variant]} ${className}`;
-
-  return (
-    <span className={finalClasses}>
-      {children}
-    </span>
-  );
+  return <span className={`${variants[variant]} ${className}`}>{children}</span>;
 };

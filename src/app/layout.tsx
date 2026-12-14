@@ -1,16 +1,26 @@
 import type { Metadata } from "next";
-import { Montserrat } from "next/font/google";
+import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar, BackToTop, ThemeProvider, ConditionalFooter } from "@/components";
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://hugotonionidev.vercel.app'),
+  metadataBase: new URL("https://hugotonionidev.vercel.app"),
   title: {
-    default: "Hugo Tonioni - Full-stack Developer",
-    template: "%s | Hugo Tonioni"
+    default: "Hugo Tonioni — Full-Stack Software Engineer",
+    template: "%s | Hugo Tonioni",
   },
-  description: "Experienced Full-stack Developer and Salesforce Specialist with 2+ years at Embraer. Expert in React, Next.js, TypeScript, Lightning Web Components, and enterprise solutions.",
-  keywords: ["Hugo Tonioni", "Front-end Developer", "Salesforce Developer", "React", "Next.js", "TypeScript", "Embraer", "Lightning Web Components", "Full-Stack Developer"],
+  description:
+    "Full-Stack Software Engineer specializing in TypeScript, React, Next.js, Node.js, AI integrations, and scalable SaaS architecture.",
+  keywords: [
+    "Hugo Tonioni",
+    "Full-Stack Software Engineer",
+    "TypeScript",
+    "React",
+    "Next.js",
+    "Node.js",
+    "Salesforce Developer",
+    "AI Integration",
+  ],
   authors: [{ name: "Hugo Tonioni" }],
   creator: "Hugo Tonioni",
   publisher: "Hugo Tonioni",
@@ -19,22 +29,24 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://hugotonionidev.vercel.app",
     siteName: "Hugo Tonioni Portfolio",
-    title: "Hugo Tonioni - Full-Stack Developer",
-    description: "Experienced developer with proven results at Embraer. Specializing in modern web technologies and Salesforce platform development.",
+    title: "Hugo Tonioni — Full-Stack Software Engineer",
+    description:
+      "Full-Stack Software Engineer building scalable SaaS products, AI workflows, and enterprise web applications.",
     images: [
       {
-        url: "/images/profile-pic.png",
-        width: 1200,
-        height: 630,
-        alt: "Hugo Tonioni - Full-Stack Developer",
+        url: "/images/home_profile.JPEG",
+        width: 1095,
+        height: 1072,
+        alt: "Hugo Tonioni — Full-Stack Software Engineer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hugo Tonioni - Full-Stack Developer",
-    description: "Experienced developer with proven results at Embraer. Specializing in modern web technologies and Salesforce platform development.",
-    images: ["/images/profile-pic.png"],
+    title: "Hugo Tonioni — Full-Stack Software Engineer",
+    description:
+      "Full-Stack Software Engineer building scalable SaaS products, AI workflows, and enterprise web applications.",
+    images: ["/images/home_profile.JPEG"],
   },
   robots: {
     index: true,
@@ -49,10 +61,16 @@ export const metadata: Metadata = {
   },
 };
 
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
+const sans = Plus_Jakarta_Sans({
+  variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const mono = JetBrains_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 export default function RootLayout({
@@ -61,15 +79,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
                 try {
-                  const theme = localStorage.getItem('theme') || 'light';
-                  const resolved = theme === 'system' 
+                  const theme = localStorage.getItem('theme') || 'system';
+                  const resolved = theme === 'system'
                     ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
                     : theme;
                   document.documentElement.classList.remove('light', 'dark');
@@ -82,15 +100,19 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${montserrat.variable} antialiased h-screen overflow-hidden bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100 transition-colors duration-300`}>
+      <body
+        className={`${sans.variable} ${mono.variable} font-sans antialiased h-dvh overflow-hidden bg-zinc-100 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 transition-colors duration-200`}
+      >
         <ThemeProvider>
-          <div className="flex h-screen bg-gray-100 dark:bg-gray-800">
+          <div className="flex h-dvh bg-zinc-100 dark:bg-zinc-950">
             <Navbar />
-            {/* Wrapper com padding que cria o efeito visual */}
-            <div className="flex-1 lg:pl-2 lg:pt-2 bg-gray-100 dark:bg-gray-800 overflow-y-auto min-w-0">
-              {/* Container principal com borda e radius */}
-              <div className="flex-1 bg-white dark:bg-gray-900 min-h-screen lg:rounded-tl-xl border border-transparent lg:border-gray-200 dark:lg:border-gray-700 overflow-y-auto">
-                <main className="flex-1 p-4 md:p-6 lg:p-8">
+            {/* Inset wrapper keeping the signature rounded top-left canvas */}
+            <div
+              id="scroll-root"
+              className="flex-1 md:pl-2 md:pt-2 bg-zinc-100 dark:bg-zinc-950 overflow-y-auto min-w-0"
+            >
+              <div className="flex flex-col bg-white dark:bg-zinc-900 min-h-full md:rounded-tl-2xl border border-transparent md:border-zinc-200/80 dark:md:border-zinc-800 shadow-sm">
+                <main className="flex-1 px-5 pt-16 pb-10 md:px-10 md:py-10 lg:px-14 lg:py-12">
                   {children}
                 </main>
                 <ConditionalFooter />

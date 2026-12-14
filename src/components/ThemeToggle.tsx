@@ -14,32 +14,36 @@ export const ThemeToggle = () => {
     },
     {
       value: "dark" as const,
-      label: "Dark", 
+      label: "Dark",
       icon: IoMdMoon,
     },
   ];
 
   return (
-    <div className="flex items-center space-x-1 bg-gray-100 dark:bg-gray-800 rounded-lg p-1">
+    <div className="inline-flex items-center gap-0.5 bg-zinc-200/70 dark:bg-zinc-900 border border-zinc-300/60 dark:border-zinc-800 rounded-lg p-0.5">
       {themes.map((themeOption) => {
         const Icon = themeOption.icon;
-        const isActive = theme === themeOption.value || (theme === "system" && resolvedTheme === themeOption.value);
-        
+        const isActive =
+          theme === themeOption.value ||
+          (theme === "system" && resolvedTheme === themeOption.value);
+
         return (
           <button
             key={themeOption.value}
             onClick={() => setTheme(themeOption.value)}
             className={`
-              relative flex items-center justify-center w-8 h-8 rounded-md transition-all duration-200
-              ${isActive 
-                ? "bg-white dark:bg-gray-700 shadow-sm text-gray-900 dark:text-white" 
-                : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700"
+              relative flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-all duration-150
+              ${
+                isActive
+                  ? "bg-white dark:bg-zinc-800 shadow-sm text-zinc-900 dark:text-zinc-100"
+                  : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
               }
             `}
             aria-label={`Switch to ${themeOption.label} theme`}
             title={`${themeOption.label} theme`}
           >
-            <Icon size={16} />
+            <Icon size={14} />
+            <span>{themeOption.label}</span>
           </button>
         );
       })}
@@ -47,32 +51,4 @@ export const ThemeToggle = () => {
   );
 };
 
-// Componente mais simples - só toggle entre light/dark
-export const SimpleThemeToggle = () => {
-  const { resolvedTheme, setTheme } = useTheme();
-
-  const toggleTheme = () => {
-    const newTheme = resolvedTheme === "dark" ? "light" : "dark";
-    setTheme(newTheme);
-  };
-
-  return (
-    <button
-      onClick={toggleTheme}
-      className="w-full p-3 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-600 transition-all duration-200 flex items-center justify-center gap-2"
-      aria-label="Toggle theme"
-    >
-      {resolvedTheme === "dark" ? (
-        <>
-          <IoMdSunny size={20} />
-          <span className="text-sm font-medium">Light</span>
-        </>
-      ) : (
-        <>
-          <IoMdMoon size={20} />
-          <span className="text-sm font-medium">Dark</span>
-        </>
-      )}
-    </button>
-  );
-};
+export const SimpleThemeToggle = ThemeToggle;
